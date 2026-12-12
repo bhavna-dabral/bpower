@@ -1,7 +1,5 @@
-@"
 fastapi
 uvicorn
 supabase
 python-dotenv
 pydantic
-"@ | Set-Content -Path backend\requirements.txt -Encoding UTF8
