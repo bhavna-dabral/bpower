@@ -18,13 +18,22 @@ app.add_middleware(
 
 supabase: Client = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
+class VendorCreate(BaseModel):
+    store_name: str
+    owner_email: Optional[str] = "vendor@bpower.local"
+
 class ProductCreate(BaseModel):
     vendor_id: str
     category_id: int
     name: str
     description: Optional[str] = ""
     price: float
+    stock: Optional[int] = 50
     image_url: Optional[str] = "https://placehold.co/200?text=Product"
+
+class ProductUpdate(BaseModel):
+    price: Optional[float] = None
+    stock: Optional[int] = None
 
 class CartItem(BaseModel):
     product_id: str
@@ -67,9 +76,15 @@ def compare_prices(q: str = "", sort: str = "asc"):
     for name, offers in grouped.items():
         in_stock_prices = [o["price"] for o in offers if o["in_stock"]]
         min_price = min(in_stock_prices) if in_stock_prices else min(o["price"] for o in offers)
+        max_price = max(o["price"] for o in offers)
         for o in offers:
             o["is_lowest"] = (o["price"] == min_price and o["in_stock"])
-        output.append({"product_name": name, "min_price": min_price, "offers": offers})
+        output.append({
+            "product_name": name,
+            "min_price": min_price,
+            "savings": round(max_price - min_price, 2),
+            "offers": offers
+        })
 
     output.sort(key=lambda x: x["min_price"], reverse=(sort == "desc"))
     return output
@@ -86,8 +101,27 @@ def get_products(q: str = "", category_id: Optional[int] = None):
 @app.post("/api/products")
 def create_product(item: ProductCreate, x_user_role: str = Header("vendor")):
     verify_role(x_user_role, ["vendor", "admin"])
-    res = supabase.table("products").insert(item.dict()).execute()
-    return res.data[0]
+    payload = item.dict()
+    stock = payload.pop("stock", 50)
+    res = supabase.table("products").insert(payload).execute()
+    product = res.data[0]
+    try:
+        supabase.table("inventory").insert({"product_id": product["id"], "stock_qty": stock}).execute()
+    except Exception:
+        pass
+    return product
+
+@app.patch("/api/products/{product_id}")
+def update_product(product_id: str, item: ProductUpdate, x_user_role: str = Header("vendor")):
+    verify_role(x_user_role, ["vendor", "admin"])
+    if item.price is not None:
+        supabase.table("products").update({"price": item.price}).eq("id", product_id).execute()
+    if item.stock is not None:
+        try:
+            supabase.table("inventory").upsert({"product_id": product_id, "stock_qty": item.stock}).execute()
+        except Exception:
+            pass
+    return {"status": "updated"}
 
 @app.delete("/api/products/{product_id}")
 def delete_product(product_id: str, x_user_role: str = Header("vendor")):
@@ -100,6 +134,14 @@ def delete_product(product_id: str, x_user_role: str = Header("vendor")):
 def get_vendors():
     return supabase.table("vendors").select("*").execute().data
 
+@app.post("/api/vendors")
+def register_vendor(vendor: VendorCreate):
+    res = supabase.table("vendors").insert({
+        "store_name": vendor.store_name,
+        "status": "pending"
+    }).execute()
+    return res.data[0]
+
 @app.patch("/api/vendors/{vendor_id}/status")
 def update_vendor_status(vendor_id: str, status: str, x_user_role: str = Header("admin")):
     verify_role(x_user_role, ["admin"])
@@ -108,6 +150,11 @@ def update_vendor_status(vendor_id: str, status: str, x_user_role: str = Header(
 @app.get("/api/orders")
 def get_orders():
     return supabase.table("orders").select("*, order_items(*), commissions(*)").order("created_at", desc=True).execute().data
+
+@app.patch("/api/orders/{order_id}/status")
+def update_order_status(order_id: str, status: str, x_user_role: str = Header("vendor")):
+    verify_role(x_user_role, ["vendor", "admin"])
+    return supabase.table("orders").update({"status": status}).eq("id", order_id).execute().data
 
 @app.post("/api/checkout")
 def checkout(payload: CheckoutRequest):
