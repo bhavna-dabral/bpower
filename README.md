@@ -8,9 +8,13 @@ Full-stack Quick-Commerce Price Comparison Engine and Multi-Vendor Marketplace f
 - **Interactive API Docs (Swagger):** https://bpower.onrender.com/docs
 
 - ScreenShots
+  
 - <img width="1920" height="927" alt="Screenshot (1183)" src="https://github.com/user-attachments/assets/abc538c4-be09-4a63-8f17-879420f77a90" />
-- <img width="1851" height="935" alt="Screenshot (1186)" src="https://github.com/user-attachments/assets/a62dabc4-2ae1-4753-9597-5437c44d72b6" />
+
+- <img width="1887" height="926" alt="Screenshot (1187)" src="https://github.com/user-attachments/assets/118b7095-57da-46ba-b5dd-4513ab97abae" />
+
 - <img width="1892" height="941" alt="Screenshot (1185)" src="https://github.com/user-attachments/assets/5da9e7fc-0794-4697-bf61-0096c369d292" />
+
 - <img width="1851" height="935" alt="Screenshot (1186)" src="https://github.com/user-attachments/assets/d8e85dac-f7ba-4820-8770-f5a0a60ab080" />
 
 
