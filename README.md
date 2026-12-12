@@ -21,7 +21,7 @@ Full-stack Quick-Commerce Price Comparison Engine and Multi-Vendor Marketplace f
 
 
 
-> **Cold-Start Note:** The FastAPI backend runs on Render's free tier and spins down after 15 minutes of inactivity. Please allow ~45 seconds on the first request for the backend container to wake up.
+
 
 ## Tech Stack
 - **Frontend:** Next.js 16 (Static Export), React, Tailwind CSS v4, Lucide Icons
