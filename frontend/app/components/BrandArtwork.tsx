@@ -48,9 +48,9 @@ export function PlatformLogo({ platform }: { platform: string }) {
 }
 
 const LOCAL_IMAGES: Record<string, string> = {
-  milk: "/image/amul-milk.png",
-  salt: "/image/tata-salt.png",
-  atta: "/image/aashirvaad-atta.png",
+  milk: "/images/amul-milk.png",
+  salt: "/images/tata-salt.png",
+  atta: "/images/aashirvaad-atta.png",
 };
 
 export function ProductThumbnail({
@@ -99,7 +99,7 @@ export function ProductThumbnail({
   if (preset) {
     return (
       <div
-        className={`${dims} rounded-2xl bg-gradient-to-br ${preset.bg} border flex flex-col items-center justify-center shrink-0 select-none shadow-2xs`}
+        className={`${dims} rounded-2xl bg-gradient-to-br${preset.bg} border flex flex-col items-center justify-center shrink-0 select-none shadow-2xs`}
       >
         <span className="text-[8px] font-black tracking-widest uppercase opacity-75">{preset.badge}</span>
         <span className="leading-none my-0.5">{preset.emoji}</span>

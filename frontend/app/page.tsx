@@ -250,7 +250,7 @@ export default function BPowerApp() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/image/logo.png"
+              src="/images/logo.png"
               alt="B-Power Commerce"
               className="w-10 h-10 rounded-xl object-contain bg-white p-1 border border-slate-200 shadow-2xs"
             />
