@@ -89,6 +89,7 @@ export function ProductThumbnail({
   }
 
   const presets: { match: string; bg: string; badge: string; emoji: string; sub: string }[] = [
+    { match: "rice", bg: "from-emerald-100 to-teal-200 text-emerald-950 border-emerald-200", badge: "BASMATI", emoji: "🌾", sub: "5kg" },
     { match: "oil", bg: "from-yellow-100 to-amber-200 text-yellow-950 border-yellow-200", badge: "FORTUNE", emoji: "🌻", sub: "1L" },
     { match: "maggi", bg: "from-yellow-200 to-red-200 text-red-950 border-red-200", badge: "MAGGI", emoji: "🍜", sub: "70g" },
     { match: "bread", bg: "from-orange-100 to-amber-200 text-amber-900 border-amber-200", badge: "FRESH", emoji: "🍞", sub: "400g" },
@@ -99,7 +100,7 @@ export function ProductThumbnail({
   if (preset) {
     return (
       <div
-        className={`${dims} rounded-2xl bg-gradient-to-br${preset.bg} border flex flex-col items-center justify-center shrink-0 select-none shadow-2xs`}
+        className={`${dims} rounded-2xl bg-gradient-to-br ${preset.bg} border flex flex-col items-center justify-center shrink-0 select-none shadow-2xs`}
       >
         <span className="text-[8px] font-black tracking-widest uppercase opacity-75">{preset.badge}</span>
         <span className="leading-none my-0.5">{preset.emoji}</span>
